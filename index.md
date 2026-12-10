@@ -129,7 +129,8 @@ If you encounter issues while using this package, please report them by
 submitting a [GitHub
 issue](https://github.com/nbdc-datahub/NBDCtools/issues). Please do not
 submit any issues related to the ABCD or HBCD data resources themselves
-(see [here](https://nbdc.lassoinformatics.com/issue-tracker) for
+(see the [NBDC issue
+tracker](https://nbdc.lassoinformatics.com/issue-tracker) for
 information on how to report issues with the data resource).
 
 ## Citation

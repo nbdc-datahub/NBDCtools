@@ -173,14 +173,14 @@ mydata <- create_dataset(
 #> ℹ Loading the data from the "/home/runner/.cache/R/renv/library/NBDCtools-2ca88…
 #> ℹ Using metadata "abcd" version "custom" to join data
 #> ℹ Custom release specified. Skipping data and metadata version check.
-#> ✔ Using metadata "abcd" version "custom" to join data [71ms]
+#> ✔ Using metadata "abcd" version "custom" to join data [28ms]
 #> 
 #> 
 #> 
 #> ℹ Loading the data from the "/home/runner/.cache/R/renv/library/NBDCtools-2ca88…
 #> ℹ Joining 1 variable from 1 table...
 #> 
-#> ✔ Joining 1 variable from 1 table... [327ms]
+#> ✔ Joining 1 variable from 1 table... [479ms]
 #> 
 #> 
 #> 
@@ -191,13 +191,13 @@ mydata <- create_dataset(
 #> 
 #> ℹ Converting categorical variables to factors.
 #> 
-#> ✔ Converting categorical variables to factors. [75ms]
+#> ✔ Converting categorical variables to factors. [57ms]
 #> 
 #> 
 #> 
 #> ℹ Adding variable and value labels.
 #> 
-#> ✔ Adding variable and value labels. [91ms]
+#> ✔ Adding variable and value labels. [71ms]
 #> 
 #> 
 #> 
@@ -275,18 +275,18 @@ mydata_fixed <- create_dataset(
 )
 #> ℹ Loading the data from the "/home/runner/.cache/R/renv/library/NBDCtools-2ca88…
 #> ℹ Using metadata "abcd" version "custom" to join data
-#> ℹ Custom release specified. Skipping data and metadata version check.✔ Using metadata "abcd" version "custom" to join data [26ms]
+#> ℹ Custom release specified. Skipping data and metadata version check.✔ Using metadata "abcd" version "custom" to join data [28ms]
 #> 
 #> ℹ Loading the data from the "/home/runner/.cache/R/renv/library/NBDCtools-2ca88…ℹ Joining 1 variable from 1 table...
-#> ✔ Joining 1 variable from 1 table... [105ms]
+#> ✔ Joining 1 variable from 1 table... [104ms]
 #> 
 #> ℹ Loading the data from the "/home/runner/.cache/R/renv/library/NBDCtools-2ca88…✔ Loading the data from the "/home/runner/.cache/R/renv/library/NBDCtools-2ca88…
 #> 
 #> ℹ Converting categorical variables to factors.
-#> ✔ Converting categorical variables to factors. [75ms]
+#> ✔ Converting categorical variables to factors. [56ms]
 #> 
 #> ℹ Adding variable and value labels.
-#> ✔ Adding variable and value labels. [88ms]
+#> ✔ Adding variable and value labels. [64ms]
 #> 
 #> ✔ A dataset with 7 rows and 3 columns has been created. Time used: 0.01
 #>   minutes.

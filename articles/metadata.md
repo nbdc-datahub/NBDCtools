@@ -37,10 +37,10 @@ function to retrieve the list of available releases:
 ``` r
 
 get_releases("abcd")
-#> [1] "6.0" "6.1" "7.0"
+#> [1] "6.0" "6.1" "7.0" "7.1"
 # study specific releases
 get_releases_abcd()
-#> [1] "6.0" "6.1" "7.0"
+#> [1] "6.0" "6.1" "7.0" "7.1"
 get_releases_hbcd()
 #> [1] "1.0" "1.1" "2.0" "2.1"
 ```
@@ -50,10 +50,10 @@ We can also check what is the latest release for each study:
 ``` r
 
 get_latest_release("abcd")
-#> [1] "7.0"
+#> [1] "7.1"
 # study specific latest release
 get_latest_release_abcd()
-#> [1] "7.0"
+#> [1] "7.1"
 get_latest_release_hbcd()
 #> [1] "2.1"
 ```
@@ -63,8 +63,9 @@ get_latest_release_hbcd()
 The data dictionary contains information about all variables in the
 tabulated data for a given study, including their names, labels, data
 types, which tables they belong to, etc. To read more about the
-structure of the data dictionary for NBDC studies, see
-[here](https://docs.abcdstudy.org/latest/documentation/curation/metadata.html#dd_levels_tables).
+structure of the data dictionary for NBDC studies, see the [ABCD
+documentation on the data dictionary and levels
+tables](https://docs.abcdstudy.org/latest/documentation/curation/metadata.html#dd_levels_tables).
 
 ### Basic usage
 
@@ -72,7 +73,7 @@ structure of the data dictionary for NBDC studies, see
 
 # Get data dictionary for the ABCD Study (latest release)
 get_dd("abcd")
-#> # A tibble: 93,699 × 44
+#> # A tibble: 93,706 × 44
 #>    study domain      sub_domain source metric atlas table_name table_label name 
 #>    <chr> <chr>       <chr>      <chr>  <chr>  <chr> <chr>      <chr>       <chr>
 #>  1 Core  ABCD (Gene… Standard … Gener… NA     NA    ab_g_dyn   ABCD Dynam… ab_g…
@@ -85,7 +86,7 @@ get_dd("abcd")
 #>  8 Core  ABCD (Gene… Standard … Gener… NA     NA    ab_g_dyn   ABCD Dynam… ab_g…
 #>  9 Core  ABCD (Gene… Standard … Gener… NA     NA    ab_g_dyn   ABCD Dynam… ab_g…
 #> 10 Core  ABCD (Gene… Standard … Gener… NA     NA    ab_g_dyn   ABCD Dynam… ab_g…
-#> # ℹ 93,689 more rows
+#> # ℹ 93,696 more rows
 #> # ℹ 35 more variables: label <chr>, instruction <chr>, header <chr>,
 #> #   note <chr>, unit <chr>, type_var <chr>, type_data <chr>, type_level <chr>,
 #> #   type_field <chr>, order_display <chr>, branching_logic <chr>,
@@ -144,7 +145,7 @@ get_dd("abcd", release = "6.0")
 # releases
 get_dd("abcd", release = "999.0")
 #> Error in `get_metadata()`:
-#> ! Invalid release '999.0'. Valid releases are: 6.0, 6.1, 7.0
+#> ! Invalid release '999.0'. Valid releases are: 6.0, 6.1, 7.0, 7.1
 #> If you believe this version should exist, your metadata might be outdated.
 #> Please update the `NBDCtoolsData` package to get the latest metadata.
 ```
@@ -158,7 +159,7 @@ require specifying the study parameter:
 
 # ABCD-specific function
 get_dd_abcd()
-#> # A tibble: 93,699 × 44
+#> # A tibble: 93,706 × 44
 #>    study domain      sub_domain source metric atlas table_name table_label name 
 #>    <chr> <chr>       <chr>      <chr>  <chr>  <chr> <chr>      <chr>       <chr>
 #>  1 Core  ABCD (Gene… Standard … Gener… NA     NA    ab_g_dyn   ABCD Dynam… ab_g…
@@ -171,7 +172,7 @@ get_dd_abcd()
 #>  8 Core  ABCD (Gene… Standard … Gener… NA     NA    ab_g_dyn   ABCD Dynam… ab_g…
 #>  9 Core  ABCD (Gene… Standard … Gener… NA     NA    ab_g_dyn   ABCD Dynam… ab_g…
 #> 10 Core  ABCD (Gene… Standard … Gener… NA     NA    ab_g_dyn   ABCD Dynam… ab_g…
-#> # ℹ 93,689 more rows
+#> # ℹ 93,696 more rows
 #> # ℹ 35 more variables: label <chr>, instruction <chr>, header <chr>,
 #> #   note <chr>, unit <chr>, type_var <chr>, type_data <chr>, type_level <chr>,
 #> #   type_field <chr>, order_display <chr>, branching_logic <chr>,
@@ -271,8 +272,9 @@ get_dd_abcd(tables = tables_of_interest)
 The levels table provides value labels for categorical variables,
 showing what each numeric value in the data corresponds to, as well as
 the order of levels. To read more about the structure of the levels
-table for NBDC studies, see
-[here](https://docs.abcdstudy.org/latest/documentation/curation/metadata.html#dd_levels_tables).
+table for NBDC studies, see the [ABCD documentation on the data
+dictionary and levels
+tables](https://docs.abcdstudy.org/latest/documentation/curation/metadata.html#dd_levels_tables).
 
 ### Basic usage
 
@@ -280,9 +282,9 @@ table for NBDC studies, see
 
 # Get levels table for ABCD Study (latest release)
 get_levels("abcd")
-#> # A tibble: 102,969 × 5
+#> # A tibble: 103,052 × 5
 #>    name                      value order_level label                    label_es
-#>    <chr>                     <chr> <chr>       <chr>                    <chr>   
+#>  * <chr>                     <chr> <chr>       <chr>                    <chr>   
 #>  1 ab_g_dyn__cohort_edu__cgs 1     1           Up to high school (No d… NA      
 #>  2 ab_g_dyn__cohort_edu__cgs 2     2           High school diploma/GED  NA      
 #>  3 ab_g_dyn__cohort_edu__cgs 3     3           Some college             NA      
@@ -293,7 +295,7 @@ get_levels("abcd")
 #>  8 ab_g_dyn__cohort_grade    2     3           2nd grade                NA      
 #>  9 ab_g_dyn__cohort_grade    3     4           3rd grade                NA      
 #> 10 ab_g_dyn__cohort_grade    4     5           4th grade                NA      
-#> # ℹ 102,959 more rows
+#> # ℹ 103,042 more rows
 
 # Get levels table for HBCD Study (latest release)
 get_levels("hbcd")

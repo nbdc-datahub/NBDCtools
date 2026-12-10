@@ -72,7 +72,10 @@ few selected tables within that domain.
 Because the number of variables varies between tables, the plot below
 displays the results by the number of variables.
 
-![](benchmark_files/figure-html/unnamed-chunk-3-1.png)
+![Scatter plot of loading time against the number of variables, for 30
+to 700 randomly selected tables. Time stays under 5 minutes up to about
+20,000 variables, then rises steeply to about 185 minutes at about
+82,000 variables.](benchmark_files/figure-html/unnamed-chunk-3-1.png)
 
 #### Randomly selected variables
 
@@ -89,14 +92,20 @@ This plot includes only cases with under 1000 variables which represents
 a more common use case, as typically the analyses are done on a small
 subset of variables.
 
-![](benchmark_files/figure-html/unnamed-chunk-4-1.png)
+![Scatter plot of loading time against the number of variables, for 100
+to 700 randomly selected variables. Time grows in a straight line, from
+about half a minute for 100 variables to under 4 minutes for
+700.](benchmark_files/figure-html/unnamed-chunk-4-1.png)
 
 ##### All ranges
 
 This plot includes all cases, with datasets ranging from a few hundred
 to 80k variables.
 
-![](benchmark_files/figure-html/unnamed-chunk-5-1.png)
+![Scatter plot of loading time against the number of variables, for 100
+to 80,000 randomly selected variables. Time grows steadily, to about 55
+minutes between 10,000 and 20,000 variables and about 245 minutes at
+80,000.](benchmark_files/figure-html/unnamed-chunk-5-1.png)
 
 #### Comparison of random variables vs. random tables
 
@@ -104,7 +113,11 @@ In the following plot, we compare the time taken to load random
 variables vs. random tables. As expected, loading random variables takes
 significantly more time than loading random tables.
 
-![](benchmark_files/figure-html/unnamed-chunk-6-1.png)
+![Scatter plot of loading time against the number of variables, with one
+line for random tables and one for random variables. Random variables
+take longer at every size: about 27 minutes against 2 minutes between
+5,000 and 10,000 variables, and about 245 against 185 minutes at about
+80,000.](benchmark_files/figure-html/unnamed-chunk-6-1.png)
 
 ### Memory usage
 
@@ -120,7 +133,11 @@ across different runs. Therefore, the following statistics can be used
 as gold standard for memory requirements when loading and joining data
 using `NBDCtools`.
 
-![](benchmark_files/figure-html/unnamed-chunk-7-1.png)
+![Scatter plot of memory usage against the number of variables, with one
+line for random tables and one for random variables. Both grow almost in
+a straight line to about 125 GB at about 80,000 variables. Random
+variables need somewhat more memory at the same
+size.](benchmark_files/figure-html/unnamed-chunk-7-1.png)
 
 ## Processing data
 
@@ -138,7 +155,9 @@ such, we do not group by this characteristic in the following plot.
 
 ### Time
 
-![](benchmark_files/figure-html/unnamed-chunk-8-1.png)
+![Scatter plot of the time transf_factor() takes against the number of
+variables. It grows slowly and stays under 2 minutes at about 80,000
+variables.](benchmark_files/figure-html/unnamed-chunk-8-1.png)
 
 ### Memory usage
 
@@ -147,7 +166,11 @@ has been loaded and has been processed with
 [`transf_factor()`](https://software.nbdc-datahub.org/NBDCtools/reference/transf_factor.md)
 as a consecutive step.
 
-![](benchmark_files/figure-html/unnamed-chunk-9-1.png)
+![Scatter plot of the memory the data uses against the number of
+variables, with one line after join_tabulated() and one after
+transf_factor(). Both grow almost in a straight line. The processed data
+is slightly larger: about 143 GB against 128 GB at about 80,000
+variables.](benchmark_files/figure-html/unnamed-chunk-9-1.png)
 
 > **IMPORTANT NOTE:** The plot displays the memory needed to represent
 > the *resulting object*. For example, based on the plot we see that

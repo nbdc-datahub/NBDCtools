@@ -2,8 +2,9 @@
 
 In this vignette, we will demonstrate how to work with shadow matrices
 for NBDC studies. Shadow matrices are used to store information about
-the reasons for missing values in the main data (see
-[here](https://docs.hbcdstudy.org/latest/datacuration/phenotypes/#shadow-matrices)
+the reasons for missing values in the main data (see the [HBCD
+documentation on shadow
+matrices](https://docs.hbcdstudy.org/latest/datacuration/phenotypes/#shadow-matrices)
 for more details). Currently, the HBCD Study releases shadow matrices,
 while the ABCD Study does not (see below for how to use the R package
 `naniar` to create a basic shadow matrix for ABCD data).
@@ -187,8 +188,8 @@ The downside of this approach is that the shadow matrix will not contain
 reasons for missing values, but will only indicate that the value is
 missing. The benefit of using `naniar_shadow = TRUE` is that you can use
 functionality from the `naniar` R package to explore and visualize
-missingness in the data (see
-[here](https://naniar.njtierney.com/articles/naniar.html) for more
+missingness in the data (see [Getting started with
+naniar](https://naniar.njtierney.com/articles/naniar.html) for more
 details).
 
 ## Fix missing values in the shadow matrix

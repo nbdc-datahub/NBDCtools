@@ -4,14 +4,14 @@
 
 The `NBDCtools` R package makes use of the regular structure of NBDC
 datasets, especially standardized metadata (data dictionary and levels
-table; see, e.g.,
-[here](https://docs.abcdstudy.org/latest/documentation/curation/metadata.html))
+table; see, e.g., the [ABCD metadata
+documentation](https://docs.abcdstudy.org/latest/documentation/curation/metadata.html))
 and the organization of tabulated data as one file per table in the BIDS
-`rawdata/phenotype/` directory (see
-[here](https://docs.abcdstudy.org/latest/documentation/curation/structure.html#rawdata)
-for information about the structure of the ABCD file-based data, and
-[here](https://docs.hbcdstudy.org/latest/datacuration/phenotypes/) for
-the HBCD study).
+`rawdata/phenotype/` directory (see the [ABCD documentation on the
+file-based
+data](https://docs.abcdstudy.org/latest/documentation/curation/structure.html#rawdata)
+and the [HBCD documentation on the tabulated
+data](https://docs.hbcdstudy.org/latest/datacuration/phenotypes/)).
 
 The package assumes that users downloaded the complete tabulated dataset
 as file-based data and saved the files in a local directory. Using
@@ -43,7 +43,16 @@ by the `NBDCtools` package, follow the following steps:
     to this directory, as you will need it to load the data using the
     `NBDCtools` package.
 
-![](img/get_data.png)
+![Screenshot of the DEAP “My datasets” page with the “Pre-assembled
+datasets” dialog open. Numbered marks show the steps: 1, the “My
+datasets” tab; 2, “Pre-assembled datasets” at the bottom of the page; 3,
+the “All tables” option; 4, the “Download tables”
+button.](img/get_data.png)
+
+Screenshot of the DEAP “My datasets” page with the “Pre-assembled
+datasets” dialog open. Numbered marks show the steps: 1, the “My
+datasets” tab; 2, “Pre-assembled datasets” at the bottom of the page; 3,
+the “All tables” option; 4, the “Download tables” button.
 
 ## Getting started
 
@@ -119,18 +128,18 @@ create_dataset(
 )
 #> ℹ Loading the data from the "/home/runner/.cache/R/renv/library/NBDCtools-2ca88…
 #> ℹ Using metadata "abcd" version "6.0" to join data
-#> ✔ Using metadata "abcd" version "6.0" to join data [286ms]
+#> ✔ Using metadata "abcd" version "6.0" to join data [409ms]
 #> 
 #> ℹ Loading the data from the "/home/runner/.cache/R/renv/library/NBDCtools-2ca88…ℹ Joining 8 variables from 3 tables...
-#> ✔ Joining 8 variables from 3 tables... [193ms]
+#> ✔ Joining 8 variables from 3 tables... [144ms]
 #> 
 #> ℹ Loading the data from the "/home/runner/.cache/R/renv/library/NBDCtools-2ca88…✔ Loading the data from the "/home/runner/.cache/R/renv/library/NBDCtools-2ca88…
 #> 
 #> ℹ Converting categorical variables to factors.
-#> ✔ Converting categorical variables to factors. [87ms]
+#> ✔ Converting categorical variables to factors. [77ms]
 #> 
 #> ℹ Adding variable and value labels.
-#> ✔ Adding variable and value labels. [169ms]
+#> ✔ Adding variable and value labels. [125ms]
 #> 
 #> ✔ A dataset with 10 rows and 10 columns has been created. Time used: 0.02
 #>   minutes.
@@ -209,18 +218,18 @@ create_dataset(
 )
 #> ℹ Loading the data from the "/home/runner/.cache/R/renv/library/NBDCtools-2ca88…
 #> ℹ Using metadata "abcd" version "6.0" to join data
-#> ✔ Using metadata "abcd" version "6.0" to join data [41ms]
+#> ✔ Using metadata "abcd" version "6.0" to join data [62ms]
 #> 
 #> ℹ Loading the data from the "/home/runner/.cache/R/renv/library/NBDCtools-2ca88…ℹ Joining 8 variables (1 main; 7 additional) from 3 tables
-#> ✔ Joining 15 variables (8 main; 7 additional) from 3 tables [126ms]
+#> ✔ Joining 15 variables (8 main; 7 additional) from 3 tables [72ms]
 #> 
 #> ℹ Loading the data from the "/home/runner/.cache/R/renv/library/NBDCtools-2ca88…✔ Loading the data from the "/home/runner/.cache/R/renv/library/NBDCtools-2ca88…
 #> 
 #> ℹ Converting categorical variables to factors.
-#> ✔ Converting categorical variables to factors. [83ms]
+#> ✔ Converting categorical variables to factors. [62ms]
 #> 
 #> ℹ Adding variable and value labels.
-#> ✔ Adding variable and value labels. [152ms]
+#> ✔ Adding variable and value labels. [96ms]
 #> 
 #> ✔ A dataset with 7 rows and 10 columns has been created. Time used: 0.01
 #>   minutes.
@@ -304,27 +313,27 @@ create_dataset(
 )
 #> ℹ Loading the data from the "/home/runner/.cache/R/renv/library/NBDCtools-2ca88…
 #> ℹ Using metadata "abcd" version "6.0" to join data
-#> ✔ Using metadata "abcd" version "6.0" to join data [32ms]
+#> ✔ Using metadata "abcd" version "6.0" to join data [26ms]
 #> 
 #> ℹ Loading the data from the "/home/runner/.cache/R/renv/library/NBDCtools-2ca88…ℹ Joining 8 variables from 3 tables...
-#> ✔ Joining 8 variables from 3 tables... [149ms]
+#> ✔ Joining 8 variables from 3 tables... [125ms]
 #> 
 #> ℹ Loading the data from the "/home/runner/.cache/R/renv/library/NBDCtools-2ca88…✔ Loading the data from the "/home/runner/.cache/R/renv/library/NBDCtools-2ca88…
 #> 
 #> ℹ Converting categorical variables to factors.
-#> ✔ Converting categorical variables to factors. [85ms]
+#> ✔ Converting categorical variables to factors. [62ms]
 #> 
 #> ℹ Adding variable and value labels.
-#> ✔ Adding variable and value labels. [149ms]
+#> ✔ Adding variable and value labels. [98ms]
 #> 
 #> ℹ Converting categorical variables' numeric values to labels.
-#> ✔ Converting categorical variables' numeric values to labels. [44ms]
+#> ✔ Converting categorical variables' numeric values to labels. [17ms]
 #> 
 #> ℹ Converting categorical missingness/non-response codes to "NA".
-#> ✔ Converting categorical missingness/non-response codes to "NA". [89ms]
+#> ✔ Converting categorical missingness/non-response codes to "NA". [63ms]
 #> 
 #> ℹ Converting time variables to <hms> class.
-#> ✔ Converting time variables to <hms> class. [60ms]
+#> ✔ Converting time variables to <hms> class. [46ms]
 #> 
 #> ✔ A dataset with 10 rows and 10 columns has been created. Time used: 0.01
 #>   minutes.
@@ -426,8 +435,9 @@ the lower-level
 function, which will convert factor levels that represent
 missingness/non-response codes to `NA`. This is useful when the data
 contains specific codes that indicate missingness like in the ABCD study
-where `"222"`, `"333"`, `"444"`, etc. are used consistently (see,
-[here](https://docs.abcdstudy.org/latest/documentation/curation/standards.html#non-responsemissingness-codes)
+where `"222"`, `"333"`, `"444"`, etc. are used consistently (see the
+[ABCD non-response and missingness
+codes](https://docs.abcdstudy.org/latest/documentation/curation/standards.html#non-responsemissingness-codes)
 for more details).
 
 One can change the non-response/missingness codes that should be
@@ -450,24 +460,24 @@ create_dataset(
 )
 #> ℹ Loading the data from the "/home/runner/.cache/R/renv/library/NBDCtools-2ca88…
 #> ℹ Using metadata "abcd" version "6.0" to join data
-#> ✔ Using metadata "abcd" version "6.0" to join data [31ms]
+#> ✔ Using metadata "abcd" version "6.0" to join data [25ms]
 #> 
 #> ℹ Loading the data from the "/home/runner/.cache/R/renv/library/NBDCtools-2ca88…ℹ Joining 8 variables from 3 tables...
-#> ✔ Joining 8 variables from 3 tables... [147ms]
+#> ✔ Joining 8 variables from 3 tables... [90ms]
 #> 
 #> ℹ Loading the data from the "/home/runner/.cache/R/renv/library/NBDCtools-2ca88…✔ Loading the data from the "/home/runner/.cache/R/renv/library/NBDCtools-2ca88…
 #> 
 #> ℹ Converting categorical variables to factors.
-#> ✔ Converting categorical variables to factors. [83ms]
+#> ✔ Converting categorical variables to factors. [61ms]
 #> 
 #> ℹ Adding variable and value labels.
-#> ✔ Adding variable and value labels. [149ms]
+#> ✔ Adding variable and value labels. [96ms]
 #> 
 #> ℹ Converting categorical missingness/non-response codes to "NA".
 #> ℹ Argument `missing_codes` is passed to `transf_value_to_na()`.
-#> ✔ Argument `missing_codes` is passed to `transf_value_to_na()`. [12ms]
+#> ✔ Argument `missing_codes` is passed to `transf_value_to_na()`. [8ms]
 #> 
-#> ℹ Converting categorical missingness/non-response codes to "NA".✔ Converting categorical missingness/non-response codes to "NA". [137ms]
+#> ℹ Converting categorical missingness/non-response codes to "NA".✔ Converting categorical missingness/non-response codes to "NA". [77ms]
 #> 
 #> ✔ A dataset with 10 rows and 10 columns has been created. Time used: 0.01
 #>   minutes.
@@ -521,21 +531,21 @@ create_dataset(
 )
 #> ℹ Loading the data from the "/home/runner/.cache/R/renv/library/NBDCtools-2ca88…
 #> ℹ Using metadata "abcd" version "6.0" to join data
-#> ✔ Using metadata "abcd" version "6.0" to join data [51ms]
+#> ✔ Using metadata "abcd" version "6.0" to join data [48ms]
 #> 
 #> ℹ Loading the data from the "/home/runner/.cache/R/renv/library/NBDCtools-2ca88…ℹ Joining 8 variables from 3 tables...
-#> ✔ Joining 8 variables from 3 tables... [120ms]
+#> ✔ Joining 8 variables from 3 tables... [91ms]
 #> 
 #> ℹ Loading the data from the "/home/runner/.cache/R/renv/library/NBDCtools-2ca88…✔ Loading the data from the "/home/runner/.cache/R/renv/library/NBDCtools-2ca88…
 #> 
 #> ℹ Converting categorical variables to factors.
-#> ✔ Converting categorical variables to factors. [81ms]
+#> ✔ Converting categorical variables to factors. [63ms]
 #> 
 #> ℹ Adding variable and value labels.
-#> ✔ Adding variable and value labels. [149ms]
+#> ✔ Adding variable and value labels. [98ms]
 #> 
 #> ℹ Converting categorical missingness/non-response codes to "NA".
-#> ✔ Converting categorical missingness/non-response codes to "NA". [113ms]
+#> ✔ Converting categorical missingness/non-response codes to "NA". [62ms]
 #> 
 #> ✔ A dataset with 10 rows and 10 columns has been created. Time used: 0.01
 #>   minutes.

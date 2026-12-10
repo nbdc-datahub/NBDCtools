@@ -55,9 +55,9 @@ Data frame with the levels table.
 
 ``` r
 get_levels("abcd")
-#> # A tibble: 102,969 × 5
+#> # A tibble: 103,052 × 5
 #>    name                      value order_level label                    label_es
-#>    <chr>                     <chr> <chr>       <chr>                    <chr>   
+#>  * <chr>                     <chr> <chr>       <chr>                    <chr>   
 #>  1 ab_g_dyn__cohort_edu__cgs 1     1           Up to high school (No d… NA      
 #>  2 ab_g_dyn__cohort_edu__cgs 2     2           High school diploma/GED  NA      
 #>  3 ab_g_dyn__cohort_edu__cgs 3     3           Some college             NA      
@@ -68,7 +68,7 @@ get_levels("abcd")
 #>  8 ab_g_dyn__cohort_grade    2     3           2nd grade                NA      
 #>  9 ab_g_dyn__cohort_grade    3     4           3rd grade                NA      
 #> 10 ab_g_dyn__cohort_grade    4     5           4th grade                NA      
-#> # ℹ 102,959 more rows
+#> # ℹ 103,042 more rows
 
 get_levels("hbcd", release = "1.0")
 #> # A tibble: 17,051 × 5

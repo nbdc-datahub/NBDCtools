@@ -5,9 +5,16 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <title>NBDCtools Benchmark • NBDCtools</title>
+<!-- favicons --><link rel="icon" type="image/png" sizes="96x96" href="../favicon-96x96.png">
+<link rel="icon" type="”image/svg+xml”" href="../favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+<link rel="icon" sizes="any" href="../favicon.ico">
+<link rel="manifest" href="../site.webmanifest">
 <script src="../lightswitch.js"></script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
-<script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
+<script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/Lato-0.5.0/font.css" rel="stylesheet">
+<link href="../deps/Roboto_Mono-0.5.0/font.css" rel="stylesheet">
+<link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="NBDCtools Benchmark">
 </head>
@@ -19,7 +26,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">NBDCtools</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.2</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.3</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -69,8 +76,7 @@
 
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
-
-      <h1>NBDCtools Benchmark</h1>
+      <img src="../logo.png" class="logo" alt=""><h1>NBDCtools Benchmark</h1>
             
       
       <small class="dont-index">Source: <a href="https://github.com/nbdc-datahub/NBDCtools/blob/main/vignettes/articles/benchmark.Rmd" class="external-link"><code>vignettes/articles/benchmark.Rmd</code></a></small>
@@ -150,7 +156,7 @@ have a specific domain of interest and want to load all variables from a
 few selected tables within that domain.</p>
 <p>Because the number of variables varies between tables, the plot below
 displays the results by the number of variables.</p>
-<p><img src="benchmark_files/figure-html/unnamed-chunk-3-1.png" class="r-plt" alt="" width="768"></p>
+<p><img src="benchmark_files/figure-html/unnamed-chunk-3-1.png" class="r-plt" alt="Scatter plot of loading time against the number of variables, for 30 to 700 randomly selected tables. Time stays under 5 minutes up to about 20,000 variables, then rises steeply to about 185 minutes at about 82,000 variables." width="768"></p>
 </div>
 <div class="section level4">
 <h4 id="randomly-selected-variables">Randomly selected variables<a class="anchor" aria-label="anchor" href="#randomly-selected-variables"></a>
@@ -166,14 +172,14 @@ to load and join variables from a larger number of tables.</p>
 <p>This plot includes only cases with under 1000 variables which
 represents a more common use case, as typically the analyses are done on
 a small subset of variables.</p>
-<p><img src="benchmark_files/figure-html/unnamed-chunk-4-1.png" class="r-plt" alt="" width="768"></p>
+<p><img src="benchmark_files/figure-html/unnamed-chunk-4-1.png" class="r-plt" alt="Scatter plot of loading time against the number of variables, for 100 to 700 randomly selected variables. Time grows in a straight line, from about half a minute for 100 variables to under 4 minutes for 700." width="768"></p>
 </div>
 <div class="section level5">
 <h5 id="all-ranges">All ranges<a class="anchor" aria-label="anchor" href="#all-ranges"></a>
 </h5>
 <p>This plot includes all cases, with datasets ranging from a few
 hundred to 80k variables.</p>
-<p><img src="benchmark_files/figure-html/unnamed-chunk-5-1.png" class="r-plt" alt="" width="768"></p>
+<p><img src="benchmark_files/figure-html/unnamed-chunk-5-1.png" class="r-plt" alt="Scatter plot of loading time against the number of variables, for 100 to 80,000 randomly selected variables. Time grows steadily, to about 55 minutes between 10,000 and 20,000 variables and about 245 minutes at 80,000." width="768"></p>
 </div>
 </div>
 <div class="section level4">
@@ -182,7 +188,7 @@ hundred to 80k variables.</p>
 <p>In the following plot, we compare the time taken to load random
 variables vs. random tables. As expected, loading random variables takes
 significantly more time than loading random tables.</p>
-<p><img src="benchmark_files/figure-html/unnamed-chunk-6-1.png" class="r-plt" alt="" width="768"></p>
+<p><img src="benchmark_files/figure-html/unnamed-chunk-6-1.png" class="r-plt" alt="Scatter plot of loading time against the number of variables, with one line for random tables and one for random variables. Random variables take longer at every size: about 27 minutes against 2 minutes between 5,000 and 10,000 variables, and about 245 against 185 minutes at about 80,000." width="768"></p>
 </div>
 </div>
 <div class="section level3">
@@ -199,7 +205,7 @@ memory difference is not significant, and the memory usage is stable
 across different runs. Therefore, the following statistics can be used
 as gold standard for memory requirements when loading and joining data
 using <code>NBDCtools</code>.</p>
-<p><img src="benchmark_files/figure-html/unnamed-chunk-7-1.png" class="r-plt" alt="" width="768"></p>
+<p><img src="benchmark_files/figure-html/unnamed-chunk-7-1.png" class="r-plt" alt="Scatter plot of memory usage against the number of variables, with one line for random tables and one for random variables. Both grow almost in a straight line to about 125 GB at about 80,000 variables. Random variables need somewhat more memory at the same size." width="768"></p>
 </div>
 </div>
 <div class="section level2">
@@ -218,7 +224,7 @@ plot.</p>
 <div class="section level3">
 <h3 id="time">Time<a class="anchor" aria-label="anchor" href="#time"></a>
 </h3>
-<p><img src="benchmark_files/figure-html/unnamed-chunk-8-1.png" class="r-plt" alt="" width="768"></p>
+<p><img src="benchmark_files/figure-html/unnamed-chunk-8-1.png" class="r-plt" alt="Scatter plot of the time transf_factor() takes against the number of variables. It grows slowly and stays under 2 minutes at about 80,000 variables." width="768"></p>
 </div>
 <div class="section level3">
 <h3 id="memory-usage-1">Memory usage<a class="anchor" aria-label="anchor" href="#memory-usage-1"></a>
@@ -226,7 +232,7 @@ plot.</p>
 <p>The following plot presents the object size difference after the data
 has been loaded and has been processed with <code><a href="../reference/transf_factor.html">transf_factor()</a></code>
 as a consecutive step.</p>
-<p><img src="benchmark_files/figure-html/unnamed-chunk-9-1.png" class="r-plt" alt="" width="768"></p>
+<p><img src="benchmark_files/figure-html/unnamed-chunk-9-1.png" class="r-plt" alt="Scatter plot of the memory the data uses against the number of variables, with one line after join_tabulated() and one after transf_factor(). Both grow almost in a straight line. The processed data is slightly larger: about 143 GB against 128 GB at about 80,000 variables." width="768"></p>
 <blockquote>
 <p><strong>IMPORTANT NOTE:</strong> The plot displays the memory needed
 to represent the <em>resulting object</em>. For example, based on the
@@ -263,6 +269,216 @@ memory issues during processing.</p>
 
 
 
+<script>
+/* DSMthemes: keyboard access to a table or a code block that scrolls
+   sideways (WCAG 2.1.1). pkgdown makes each table in main a box that
+   scrolls, and Bootstrap each <pre> (a code block, the citation on the
+   Authors page); on a phone a long line overflows. A box that overflows
+   gets a Tab stop, so the arrow keys can scroll it. A table also gets a
+   name: the text of the heading above it ("Results"; a screen reader adds
+   "table" itself). A table with a caption already has that name, and a
+   table with neither caption nor heading gets none. A code block gets no
+   name: a screen reader reads its text. The script sets only what is
+   missing, and takes back what it set when the box fits again. It runs at
+   once, on load, on resize, when a tab shows its content, when a <details>
+   opens or closes, and when a web font has loaded: each can change whether
+   a box overflows. */
+(function () {
+  var MARK = 'data-dsm-scroll';
 
-  </body>
+  function text(el) {
+    return el ? el.textContent.replace(/\s+/g, ' ').trim() : '';
+  }
+
+  // the heading above the table, or '' when the table has a caption or no
+  // heading
+  function label(table) {
+    if (text(table.querySelector('caption'))) return '';
+    var heading = null;
+    var headings = document.querySelectorAll(
+      'main h1, main h2, main h3, main h4, main h5, main h6'
+    );
+    Array.prototype.forEach.call(headings, function (h) {
+      if (h.compareDocumentPosition(table) & Node.DOCUMENT_POSITION_FOLLOWING) {
+        heading = h;
+      }
+    });
+    return text(heading);
+  }
+
+  function update() {
+    var boxes = document.querySelectorAll('main table, main pre');
+    Array.prototype.forEach.call(boxes, function (box) {
+      var set = (box.getAttribute(MARK) || '').split(' ').filter(Boolean);
+      if (box.scrollWidth > box.clientWidth) {
+        if (!box.hasAttribute('tabindex')) {
+          box.setAttribute('tabindex', '0');
+          set.push('tabindex');
+        }
+        var name = box.tagName === 'TABLE' ? label(box) : '';
+        if (
+          name &&
+          !box.hasAttribute('aria-label') &&
+          !box.hasAttribute('aria-labelledby')
+        ) {
+          box.setAttribute('aria-label', name);
+          set.push('aria-label');
+        }
+      } else {
+        set.forEach(function (name) {
+          box.removeAttribute(name);
+        });
+        set = [];
+      }
+      if (set.length > 0) {
+        box.setAttribute(MARK, set.join(' '));
+      } else {
+        box.removeAttribute(MARK);
+      }
+    });
+  }
+
+  var pending = false;
+  function later() {
+    if (pending) return;
+    pending = true;
+    window.requestAnimationFrame(function () {
+      pending = false;
+      update();
+    });
+  }
+
+  // the script follows the body, so the boxes are there already
+  update();
+  window.addEventListener('load', update);
+  window.addEventListener('resize', later);
+  document.addEventListener('shown.bs.tab', later);
+  // toggle does not bubble: listen in the capture phase
+  document.addEventListener('toggle', later, true);
+  if (document.fonts) {
+    if (document.fonts.ready) document.fonts.ready.then(later);
+    if (document.fonts.addEventListener) {
+      document.fonts.addEventListener('loadingdone', later);
+    }
+  }
+})();
+</script><script>
+/* DSMthemes: links to the site's public URL stay inside the copy being
+   viewed. A README links to the site's pages by their full URL, so that the
+   links also work on GitHub, and pkgdown keeps them absolute. On a copy of
+   the site served elsewhere (Crane, a local preview), such a link leaves
+   for the public site, which may not have the page yet. pkgdown writes the
+   public URL (`url:` in _pkgdown.yml) into the site's pkgdown.yml, and its
+   search index names every page by that URL too. When the page is not
+   served from the public URL, the script points those links and search
+   results at the same path under the root of the copy: the folder of the
+   navbar's home link. On the public site, and on a site without `url:`, it
+   changes nothing. */
+(function () {
+  var home = document.querySelector('a.navbar-brand[href]');
+  if (!home || !window.fetch || !window.URL) return;
+  var copy = new URL('./', home.href).href;
+  var fetch0 = window.fetch;
+
+  // the public URL with and without its scheme swapped, each ending in "/"
+  function variants(root) {
+    var other = root.replace(/^https?:/, function (s) {
+      return s === 'https:' ? 'http:' : 'https:';
+    });
+    return [root, other];
+  }
+
+  // the same page in the copy, or null for a link elsewhere
+  function local(href, root) {
+    var roots = variants(root);
+    for (var i = 0; i < roots.length; i++) {
+      if (href === roots[i].slice(0, -1)) return copy;
+      if (href.indexOf(roots[i]) === 0) return copy + href.slice(roots[i].length);
+    }
+    return null;
+  }
+
+  // The public URL, or null when the site has none or this page is on it.
+  // pkgdown.yml holds it as `urls: reference: <url>/reference`. (No dollar
+  // sign in this file: pkgdown passes it through a pandoc template for the
+  // articles, where a dollar sign starts a variable.)
+  var ready = fetch0(copy + 'pkgdown.yml')
+    .then(function (r) {
+      return r.ok ? r.text() : '';
+    })
+    .then(function (text) {
+      var m = text.match(/^[ \t]+reference:[ \t]*['"]?([^\s'"]+)\/reference['"]?[ \t]*(?:\r?\n|(?![\s\S]))/m);
+      if (!m) return null;
+      var root = m[1].replace(/\/+(?![\s\S])/, '') + '/';
+      if (root === copy || local(window.location.href, root) !== null) return null;
+      return root;
+    })
+    .catch(function () {
+      return null;
+    });
+
+  ready.then(function (root) {
+    if (!root) return;
+    Array.prototype.forEach.call(document.querySelectorAll('a[href]'), function (a) {
+      // a link in an inline SVG has an SVGAnimatedString as its href
+      if (typeof a.href !== 'string') return;
+      var to = local(a.href, root);
+      if (to) a.setAttribute('href', to);
+    });
+  });
+
+  // pkgdown's search fetches its index on the first focus of the search box
+  var input = document.getElementById('search-input');
+  var index = input && input.getAttribute('data-search-index');
+  if (!index) return;
+  index = new URL(index, window.location.href).href;
+  window.fetch = function (resource) {
+    var res = fetch0.apply(window, arguments);
+    var url = typeof resource === 'string'
+      ? new URL(resource, window.location.href).href
+      : resource && resource.url;
+    if (url !== index) return res;
+    return Promise.all([res, ready]).then(function (both) {
+      var response = both[0];
+      var root = both[1];
+      if (!root || !response.ok) return response;
+      return response
+        .clone()
+        .json()
+        .then(function (items) {
+          items.forEach(function (item) {
+            var to = typeof item.path === 'string' && local(item.path, root);
+            if (to) item.path = to;
+          });
+          return new Response(JSON.stringify(items), {
+            status: response.status,
+            headers: { 'Content-Type': 'application/json' }
+          });
+        })
+        .catch(function () {
+          return response;
+        });
+    });
+  };
+})();
+</script><script>
+/* DSMthemes: the line links of a code block stay hidden from screen readers
+   (WCAG 2.4.4, 4.1.2). pandoc starts each line of a highlighted code block
+   with an empty link to that line, <a href="#cb3-1" tabindex="-1"></a>. Its
+   HTML5 output hides the link with aria-hidden="true"; its HTML4 output,
+   which pkgdown's articles get, leaves the attribute out. A screen reader
+   then meets a link without a name on every line of a YAML or shell block
+   (axe: link-name). R blocks have no such links: downlit writes them again.
+   The script hides each empty link in a code block that is out of the tab
+   order, and leaves every other link alone. */
+(function () {
+  var links = document.querySelectorAll('pre code a[href^="#"][tabindex="-1"]');
+  Array.prototype.forEach.call(links, function (a) {
+    if (a.textContent === '' && !a.hasAttribute('aria-hidden')) {
+      a.setAttribute('aria-hidden', 'true');
+    }
+  });
+})();
+</script>
+</body>
 </html>

@@ -14,8 +14,9 @@ library(NBDCtools)
 ```
 
 To download data from the ABCD or HBCD studies through the NBDC Data
-Hub, users need to have a valid Data Use Certification (DUC) (see
-[here](https://www.nbdc-datahub.org/data-access-process) for more
+Hub, users need to have a valid Data Use Certification (DUC) (see the
+[NBDC data access
+process](https://www.nbdc-datahub.org/data-access-process) for more
 details). In this documentation, we will use simulated ABCD data files
 to demonstrate the package’s functionality.
 
@@ -125,10 +126,10 @@ join_tabulated(
   )
 )
 #> ℹ Using metadata "abcd" version "6.0" to join data
-#> ✔ Using metadata "abcd" version "6.0" to join data [65ms]
+#> ✔ Using metadata "abcd" version "6.0" to join data [43ms]
 #> 
 #> ℹ Joining 8 variables from 3 tables...
-#> ✔ Joining 8 variables from 3 tables... [321ms]
+#> ✔ Joining 8 variables from 3 tables... [156ms]
 #> 
 #> # A tibble: 10 × 10
 #>    participant_id session_id mr_y_qc__raw__dmri__r01__ser…¹ ab_g_dyn__visit_type
