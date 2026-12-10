@@ -1,7 +1,7 @@
 
 <!-- README.md is generated from README.Rmd. Please edit that file -->
 
-# NBDCtools
+# NBDCtools <img src="man/figures/logo.png" align="right" height="139" alt="NBDCtools logo" />
 
 <!-- badges: start -->
 
@@ -131,7 +131,7 @@ If you encounter issues while using this package, please report them by
 submitting a [GitHub
 issue](https://github.com/nbdc-datahub/NBDCtools/issues). Please do not
 submit any issues related to the ABCD or HBCD data resources themselves
-(see [here](https://nbdc.lassoinformatics.com/issue-tracker) for
+(see the [NBDC issue tracker](https://nbdc.lassoinformatics.com/issue-tracker) for
 information on how to report issues with the data resource).
 
 ## Citation

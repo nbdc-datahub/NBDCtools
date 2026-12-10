@@ -74,6 +74,9 @@ library(ggplot2)
 data <- read.csv(
   system.file("extdata", "benchmark_results.csv", package = "NBDCtools")
 )
+
+# the series of a chart differ by shape and line type too, not by color alone
+mode_labels <- c("table" = "Random tables", "var" = "Random variables")
 ```
 
 ### Loading time
@@ -89,7 +92,7 @@ all variables from a few selected tables within that domain.
 Because the number of variables varies between tables, the plot below displays
 the results by the number of variables.
 
-```{r fig.dim = c(8, 6)}
+```{r fig.dim = c(8, 6), fig.alt = "Scatter plot of loading time against the number of variables, for 30 to 700 randomly selected tables. Time stays under 5 minutes up to about 20,000 variables, then rises steeply to about 185 minutes at about 82,000 variables."}
 data |> 
   filter(mode == "table", step == "join_tabulated") |>
   ggplot() +
@@ -124,7 +127,7 @@ This plot includes only cases with under 1000 variables which represents a more
 common use case, as typically the analyses are done on a small subset of
 variables.
 
-```{r fig.dim = c(8, 6)}
+```{r fig.dim = c(8, 6), fig.alt = "Scatter plot of loading time against the number of variables, for 100 to 700 randomly selected variables. Time grows in a straight line, from about half a minute for 100 variables to under 4 minutes for 700."}
 data |> 
   filter(mode == "var", step == "join_tabulated", n_var < 1000) |>
   ggplot() +
@@ -150,7 +153,7 @@ data |>
 This plot includes all cases, with datasets ranging from a few hundred to 80k
 variables.
 
-```{r fig.dim = c(8, 6)}
+```{r fig.dim = c(8, 6), fig.alt = "Scatter plot of loading time against the number of variables, for 100 to 80,000 randomly selected variables. Time grows steadily, to about 55 minutes between 10,000 and 20,000 variables and about 245 minutes at 80,000."}
 data |> 
   filter(mode == "var", step == "join_tabulated") |>
   ggplot() +
@@ -177,15 +180,15 @@ In the following plot, we compare the time taken to load random variables vs.
 random tables. As expected, loading random variables takes significantly more
 time than loading random tables.
 
-```{r fig.dim = c(8, 6)}
+```{r fig.dim = c(8, 6), fig.alt = "Scatter plot of loading time against the number of variables, with one line for random tables and one for random variables. Random variables take longer at every size: about 27 minutes against 2 minutes between 5,000 and 10,000 variables, and about 245 against 185 minutes at about 80,000."}
 data |> 
   filter(step == "join_tabulated") |>
   ggplot() +
   geom_point(
-    aes(x = n_var, y = time/60, color = mode)
+    aes(x = n_var, y = time/60, color = mode, shape = mode)
   ) +
   stat_smooth(
-    aes(x = n_var, y = time/60, color = mode),
+    aes(x = n_var, y = time/60, color = mode, linetype = mode),
     geom = "line",
     method = "loess",
     se = FALSE,
@@ -194,10 +197,12 @@ data |>
   theme_minimal() +
   scale_color_manual(
     name = "Mode", 
-    labels = c("table" = "Random tables", "var" = "Random variables"),
+    labels = mode_labels,
     # use default ggplot2 colors
     values = c("table" = "#F8766D", "var" = "#00BFC4")
   ) +
+  scale_shape_discrete(name = "Mode", labels = mode_labels) +
+  scale_linetype_discrete(name = "Mode", labels = mode_labels) +
   labs(
     x = "Number of variables",
     y = "Time (minutes)"
@@ -217,15 +222,15 @@ stable across different runs. Therefore, the following statistics can be used as
 gold standard for memory requirements when loading and joining data using
 `NBDCtools`.
 
-```{r fig.dim = c(8, 6)}
+```{r fig.dim = c(8, 6), fig.alt = "Scatter plot of memory usage against the number of variables, with one line for random tables and one for random variables. Both grow almost in a straight line to about 125 GB at about 80,000 variables. Random variables need somewhat more memory at the same size."}
 data |> 
   filter(step == "join_tabulated") |>
   ggplot() +
   geom_point(
-    aes(x = n_var, y = ram, color = mode)
+    aes(x = n_var, y = ram, color = mode, shape = mode)
   ) +
   stat_smooth(
-    aes(x = n_var, y = ram, color = mode),
+    aes(x = n_var, y = ram, color = mode, linetype = mode),
     geom = "line",
     method = "loess",
     se = FALSE,
@@ -234,9 +239,11 @@ data |>
   theme_minimal() +
   scale_color_manual(
     name = "Mode", 
-    labels = c("table" = "Random tables", "var" = "Random variables"),
+    labels = mode_labels,
     values = c("table" = "#F8766D", "var" = "#00BFC4")
   ) +
+  scale_shape_discrete(name = "Mode", labels = mode_labels) +
+  scale_linetype_discrete(name = "Mode", labels = mode_labels) +
   labs(
     x = "Number of variables",
     y = "Memory usage (GB)",
@@ -257,7 +264,7 @@ group by this characteristic in the following plot.
 
 ### Time
 
-```{r fig.dim = c(8, 6)}
+```{r fig.dim = c(8, 6), fig.alt = "Scatter plot of the time transf_factor() takes against the number of variables. It grows slowly and stays under 2 minutes at about 80,000 variables."}
 data |> 
   filter(step == "transf_factor") |>
   ggplot() +
@@ -283,14 +290,14 @@ data |>
 The following plot presents the object size difference after the data has been
 loaded and has been processed with `transf_factor()` as a consecutive step.
 
-```{r fig.dim = c(8, 6)}
+```{r fig.dim = c(8, 6), fig.alt = "Scatter plot of the memory the data uses against the number of variables, with one line after join_tabulated() and one after transf_factor(). Both grow almost in a straight line. The processed data is slightly larger: about 143 GB against 128 GB at about 80,000 variables."}
 data |> 
   ggplot() +
   geom_point(
-    aes(x = n_var, y = ram, color = step)
+    aes(x = n_var, y = ram, color = step, shape = step)
   ) +
   stat_smooth(
-    aes(x = n_var, y = ram, color = step),
+    aes(x = n_var, y = ram, color = step, linetype = step),
     geom="line",
     method = "loess",
     se = FALSE,

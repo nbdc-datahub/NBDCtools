@@ -193,7 +193,9 @@ get_metadata <- function(
       )
   )
 
-  if (length(vars_combined) > 0) {
+  # Only `NULL` means "no selection". An empty vector selects nothing, and
+  # must not fall through to the whole table.
+  if (!is.null(vars) || !is.null(tables)) {
     meta <- meta |>
       filter(
         name %in% vars_combined

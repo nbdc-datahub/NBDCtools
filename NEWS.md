@@ -1,3 +1,30 @@
+# NBDCtools 1.1.3
+
+## Bug fixes
+
+- Fixed `join_tabulated()` and `create_dataset()` trying to load every
+  variable of the release when `vars_add` or `tables_add` was an empty vector,
+  such as `vars_add = character(0)`. On ABCD 7.0 such a call was still
+  running after three minutes, using more than 20 GB of memory. An empty
+  vector was taken for "nothing selected", which `get_metadata()` answered
+  with the whole data dictionary. An empty additional selection now adds no
+  variables, like `NULL`.
+- An empty `vars` together with an empty or missing `tables` selected every
+  variable of the release as well. `join_tabulated()` and `create_dataset()`
+  now stop with the same error as when neither argument is given.
+- `get_metadata()`, `get_dd()`, `get_levels()` and their study-specific
+  variants now return no rows for an empty `vars` or `tables`, instead of the
+  whole table. Without `vars` and `tables` they return the whole table, as
+  before.
+
+## Documentation
+
+- The documentation site has the NBDC look that the NBDC Data Hub sites share,
+  in light and dark mode, and every build is checked for accessibility
+  (WCAG 2.1 AA).
+- The screenshot in the Get started article and the charts in the benchmark
+  article have text descriptions for screen readers.
+
 # NBDCtools 1.1.2
 
 ## New Features

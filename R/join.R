@@ -166,7 +166,8 @@ join_tabulated <- function(
   if (!is.null(tables)) chk::chk_character(tables)
   if (!is.null(vars_add)) chk::chk_character(vars_add)
   if (!is.null(tables_add)) chk::chk_character(tables_add)
-  if (is.null(vars) & is.null(tables)) {
+  # An empty vector counts as not specified.
+  if (length(vars) == 0 && length(tables) == 0) {
     chk::abort_chk(
       "At least one of `vars` or `tables` must be specified."
     )

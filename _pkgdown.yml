@@ -4,9 +4,13 @@ repo:
     home: https://github.com/nbdc-datahub/NBDCtools/
     source: https://github.com/nbdc-datahub/NBDCtools/blob/main/
     issue: https://github.com/nbdc-datahub/NBDCtools/issues/
+# The theme: DSMthemes (ucsd-dsm/DSMthemes, installed at build time) with the
+# NBDC brand. Theme changes go to DSMthemes; rules of this site alone would go
+# in pkgdown/extra.scss.
 template:
-  bootstrap: 5
-  light-switch: true
+  package: DSMthemes
+  bslib:
+    dsm-brand: nbdc
 articles:
 - title: Articles
   navbar: ~

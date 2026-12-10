@@ -18,14 +18,14 @@ knitr::opts_chunk$set(
 ## Background
 
 The `NBDCtools` R package makes use of the regular structure of NBDC datasets, especially
-standardized metadata (data dictionary and levels table; see, e.g.,
-[here](https://docs.abcdstudy.org/latest/documentation/curation/metadata.html))
+standardized metadata (data dictionary and levels table; see, e.g., the
+[ABCD metadata documentation](https://docs.abcdstudy.org/latest/documentation/curation/metadata.html))
 and the organization of tabulated data as one file per table in the BIDS
 `rawdata/phenotype/` directory
-(see [here](https://docs.abcdstudy.org/latest/documentation/curation/structure.html#rawdata)
-for information about the structure of the ABCD file-based data, and
-[here](https://docs.hbcdstudy.org/latest/datacuration/phenotypes/)
-for the HBCD study).
+(see the
+[ABCD documentation on the file-based data](https://docs.abcdstudy.org/latest/documentation/curation/structure.html#rawdata)
+and the
+[HBCD documentation on the tabulated data](https://docs.hbcdstudy.org/latest/datacuration/phenotypes/)).
 
 The package assumes that users downloaded the complete tabulated
 dataset as file-based data and saved the files in a local directory. Using
@@ -56,7 +56,7 @@ To download data from the NBDC Data Hub in the format that is required by the
    directory, as you will need it to load the data using the `NBDCtools`
    package.
 
-![](img/get_data.png){width=100%}
+![Screenshot of the DEAP "My datasets" page with the "Pre-assembled datasets" dialog open. Numbered marks show the steps: 1, the "My datasets" tab; 2, "Pre-assembled datasets" at the bottom of the page; 3, the "All tables" option; 4, the "Download tables" button.](img/get_data.png){width=100%}
 
 ## Getting started
 
@@ -293,8 +293,8 @@ call the lower-level `transf_value_to_na()` function, which will convert
 factor levels that represent missingness/non-response codes to `NA`.
 This is useful when the data contains specific codes that indicate missingness
 like in the ABCD study where `"222"`, `"333"`, `"444"`, etc. are used
-consistently (see,
-[here](https://docs.abcdstudy.org/latest/documentation/curation/standards.html#non-responsemissingness-codes)
+consistently (see the
+[ABCD non-response and missingness codes](https://docs.abcdstudy.org/latest/documentation/curation/standards.html#non-responsemissingness-codes)
 for more details).
 
 One can change the non-response/missingness codes that should be converted to

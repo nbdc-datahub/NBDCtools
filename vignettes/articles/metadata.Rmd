@@ -64,8 +64,8 @@ get_latest_release_hbcd()
 The data dictionary contains information about all variables in the tabulated
 data for a given study, including their names, labels, data types, which
 tables they belong to, etc. To read more about the structure of the data
-dictionary for NBDC studies, see
-[here](https://docs.abcdstudy.org/latest/documentation/curation/metadata.html#dd_levels_tables).
+dictionary for NBDC studies, see the
+[ABCD documentation on the data dictionary and levels tables](https://docs.abcdstudy.org/latest/documentation/curation/metadata.html#dd_levels_tables).
 
 ### Basic usage
 
@@ -129,8 +129,8 @@ get_dd_abcd(tables = tables_of_interest)
 
 The levels table provides value labels for categorical variables, showing what
 each numeric value in the data corresponds to, as well as the order of levels.
-To read more about the structure of the levels table for NBDC studies, see
-[here](https://docs.abcdstudy.org/latest/documentation/curation/metadata.html#dd_levels_tables).
+To read more about the structure of the levels table for NBDC studies, see the
+[ABCD documentation on the data dictionary and levels tables](https://docs.abcdstudy.org/latest/documentation/curation/metadata.html#dd_levels_tables).
 
 ### Basic usage
 

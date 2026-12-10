@@ -37,8 +37,8 @@ purrr::walk(
 ```
 
 To download data from the ABCD or HBCD studies through the NBDC Data Hub, users
-need to have a valid Data Use Certification (DUC) (see
-[here](https://www.nbdc-datahub.org/data-access-process) for more details). In
+need to have a valid Data Use Certification (DUC) (see the
+[NBDC data access process](https://www.nbdc-datahub.org/data-access-process) for more details). In
 this documentation, we will use simulated ABCD data files to demonstrate the
 package's functionality.
 

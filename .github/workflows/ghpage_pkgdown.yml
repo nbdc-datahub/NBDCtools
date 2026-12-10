@@ -31,6 +31,26 @@ jobs:
           extra-packages: "any::pkgdown, local::., github::nbdc-datahub/NBDCtoolsData"
           needs: website
 
+      # DSMthemes, the site's theme, is a private package in ucsd-dsm. The
+      # dsm-theme-app GitHub App can read it. The token reads that one repo,
+      # is used by the next step only, and is revoked when the job ends.
+      # DSM_THEME_APP_SECRET holds the app's private key (the .pem file).
+      - name: Get a token for the site's theme
+        id: theme-token
+        uses: actions/create-github-app-token@v3
+        with:
+          app-id: ${{ secrets.DSM_THEME_APP_ID }}
+          private-key: ${{ secrets.DSM_THEME_APP_SECRET }}
+          owner: ucsd-dsm
+          repositories: DSMthemes
+          permission-contents: read
+
+      - name: Install the site's theme
+        run: pak::pak("ucsd-dsm/DSMthemes@v0")
+        shell: Rscript {0}
+        env:
+          GITHUB_PAT: ${{ steps.theme-token.outputs.token }}
+
       - name: Build site
         run: pkgdown::build_site_github_pages(new_process = FALSE, install = FALSE)
         shell: Rscript {0}
